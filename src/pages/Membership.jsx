@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import CTAButton from '../components/CTAButton.jsx';
 import PlanCard from '../components/PlanCard.jsx';
@@ -11,6 +12,23 @@ const membershipPerks = [
   'Access to Titan member app and class booking',
   'Clean towels, lockers, and recovery essentials',
 ];
+
+const pricingGrid = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.1 },
+  },
+};
+
+const pricingItem = {
+  hidden: { opacity: 0, y: 34 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 export default function Membership() {
   return (
@@ -31,21 +49,34 @@ export default function Membership() {
         </div>
       </section>
 
-      <section className="section-pad bg-[var(--bg)]">
-        <div className="container-page">
+      <section className="section-pad relative overflow-hidden bg-[var(--bg)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-40" />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-28 top-16 h-64 w-2/3 rotate-[-12deg] bg-[linear-gradient(90deg,transparent,rgba(231,255,70,0.08),transparent)] blur-2xl"
+          animate={{ x: [40, -30, 40], opacity: [0.35, 0.7, 0.35] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        />
+        <div className="container-page relative">
           <SectionHeader
             align="center"
             eyebrow="Simple pricing"
             title="Plans for every level of commitment."
             text="All plans include a clean premium facility, coach support, and a training environment built for consistency."
           />
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <motion.div
+            variants={pricingGrid}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.22 }}
+            className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
             {plans.map((plan) => (
-              <Reveal key={plan.name}>
+              <motion.div key={plan.name} variants={pricingItem} className={plan.recommended ? 'lg:-mt-5' : ''}>
                 <PlanCard plan={plan} />
-              </Reveal>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 

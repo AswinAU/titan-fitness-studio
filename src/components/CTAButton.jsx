@@ -1,5 +1,16 @@
 import { ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+
+const MotionLink = motion.create(Link);
+const MotionAnchor = motion.a;
+const MotionButton = motion.button;
+
+const interactionProps = {
+  whileHover: { y: -2, scale: 1.015 },
+  whileTap: { scale: 0.97 },
+  transition: { type: 'spring', stiffness: 420, damping: 28 },
+};
 
 export default function CTAButton({
   to,
@@ -10,36 +21,42 @@ export default function CTAButton({
   icon = true,
   type = 'button',
 }) {
-  const classes = `premium-button ${
+  const classes = `premium-button group/button ${
     variant === 'primary' ? 'premium-button-primary' : 'premium-button-secondary'
   } ${className}`;
 
   const content = (
     <>
-      <span>{children}</span>
-      {icon ? <ArrowRight size={18} strokeWidth={2.5} /> : null}
+      <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
+      {icon ? (
+        <ArrowRight
+          className="relative z-10 transition-transform duration-300 group-hover/button:translate-x-1"
+          size={18}
+          strokeWidth={2.5}
+        />
+      ) : null}
     </>
   );
 
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <MotionLink to={to} className={classes} {...interactionProps}>
         {content}
-      </Link>
+      </MotionLink>
     );
   }
 
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <MotionAnchor href={href} className={classes} {...interactionProps}>
         {content}
-      </a>
+      </MotionAnchor>
     );
   }
 
   return (
-    <button type={type} className={classes}>
+    <MotionButton type={type} className={classes} {...interactionProps}>
       {content}
-    </button>
+    </MotionButton>
   );
 }

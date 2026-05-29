@@ -7,8 +7,10 @@ A premium responsive fitness gym website built with React, Vite, React Router DO
 - Five pages: Home, About, Membership Plans, Trainers, Contact
 - Responsive desktop, tablet, and mobile layouts
 - Premium dark visual system with a light mode toggle
-- Animated route transitions and scroll reveal effects
-- Mobile navigation menu
+- Cinematic homepage hero with layered imagery, animated stats, and premium CTAs
+- Luxury glassmorphism membership cards with a featured Most Popular plan
+- Animated route transitions, scroll reveals, card staggers, and button micro-interactions
+- Polished mobile navigation menu
 - Testimonial carousel, stats counters, pricing cards, trainer cards
 - Contact form with client-side toast notification
 - Google Maps embed and realistic gym content
