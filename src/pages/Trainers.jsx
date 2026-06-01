@@ -13,7 +13,7 @@ export default function Trainers() {
         </div>
         <div className="container-page relative z-10 flex min-h-[520px] items-end py-16">
           <Reveal className="max-w-4xl">
-            <p className="mb-4 text-sm font-black uppercase text-[var(--accent)]">Coaching team</p>
+            <p className="premium-kicker mb-4">Coaching team</p>
             <h1 className="text-4xl font-bold uppercase leading-none text-white sm:text-7xl">Experts who raise the standard.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Our coaches bring strength science, conditioning strategy, movement quality, and real accountability to
@@ -43,7 +43,7 @@ export default function Trainers() {
 
       <section className="section-pad bg-[var(--bg-2)]">
         <div className="container-page">
-          <Reveal className="grid gap-8 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 lg:grid-cols-[1fr_0.55fr] lg:items-center lg:p-10">
+          <Reveal className="luxury-surface grid gap-8 rounded-lg p-6 sm:p-8 lg:grid-cols-[1fr_0.55fr] lg:items-center lg:p-10">
             <div>
               <p className="text-sm font-black uppercase text-[var(--accent)]">Coach matching</p>
               <h2 className="mt-3 text-4xl font-bold uppercase text-[var(--text)] sm:text-5xl">

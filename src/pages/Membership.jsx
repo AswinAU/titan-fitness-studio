@@ -39,7 +39,7 @@ export default function Membership() {
         </div>
         <div className="container-page relative z-10 flex min-h-[520px] items-end py-16">
           <Reveal className="max-w-4xl">
-            <p className="mb-4 text-sm font-black uppercase text-[var(--accent)]">Membership plans</p>
+            <p className="premium-kicker mb-4">Membership plans</p>
             <h1 className="text-4xl font-bold uppercase leading-none text-white sm:text-7xl">Choose your training lane.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Start with open gym access, step into unlimited classes, or go all-in with personal coaching and recovery
@@ -87,10 +87,10 @@ export default function Membership() {
             title="Premium details are standard here."
             text="Titan is designed to remove the friction around training so you can show up, work hard, recover well, and come back ready."
           />
-          <Reveal className="glass-panel rounded-lg p-6 sm:p-8">
+          <Reveal className="luxury-surface rounded-lg p-6 sm:p-8">
             <div className="grid gap-4">
               {membershipPerks.map((perk) => (
-                <div key={perk} className="flex gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <div key={perk} className="flex gap-3 rounded-lg border border-[var(--line)] bg-white/[0.035] p-4 transition duration-300 hover:border-[var(--accent)]">
                   <CheckCircle2 className="mt-0.5 shrink-0 text-[var(--accent)]" size={21} />
                   <p className="text-sm font-bold leading-6 text-[var(--text)]">{perk}</p>
                 </div>

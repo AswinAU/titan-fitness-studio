@@ -15,7 +15,7 @@ export default function Newsletter() {
   };
 
   return (
-    <Reveal className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 lg:p-10">
+    <Reveal className="luxury-surface rounded-lg p-6 sm:p-8 lg:p-10">
       <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
         <div>
           <p className="text-sm font-black uppercase text-[var(--accent)]">Titan weekly</p>
@@ -39,7 +39,7 @@ export default function Newsletter() {
               onChange={(event) => setEmail(event.target.value)}
               required
               placeholder="you@example.com"
-              className="min-h-12 flex-1 rounded-full border border-[var(--line)] bg-[var(--bg)] px-5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+              className="premium-input min-h-12 flex-1 rounded-full px-5"
             />
             <CTAButton type="submit" icon={false} className="shrink-0">
               <Send size={18} />

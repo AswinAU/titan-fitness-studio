@@ -34,7 +34,7 @@ export default function Contact() {
         </div>
         <div className="container-page relative z-10 flex min-h-[500px] items-end py-16">
           <Reveal className="max-w-4xl">
-            <p className="mb-4 text-sm font-black uppercase text-[var(--accent)]">Contact</p>
+            <p className="premium-kicker mb-4">Contact</p>
             <h1 className="text-4xl font-bold uppercase leading-none text-white sm:text-7xl">Step inside Titan.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Ask a question, book a tour, or tell us what kind of transformation you are training for next.
@@ -45,7 +45,7 @@ export default function Contact() {
 
       <section className="section-pad bg-[var(--bg)]">
         <div className="container-page grid gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-          <Reveal className="glass-panel rounded-lg p-6 sm:p-8">
+          <Reveal className="luxury-surface rounded-lg p-6 sm:p-8">
             <SectionHeader
               eyebrow="Send a message"
               title="Let's build your plan."
@@ -63,7 +63,7 @@ export default function Contact() {
                     required
                     value={form.name}
                     onChange={(event) => updateField('name', event.target.value)}
-                    className="min-h-12 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-4 text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+                    className="premium-input min-h-12 rounded-lg"
                     placeholder="Your name"
                   />
                 </div>
@@ -77,7 +77,7 @@ export default function Contact() {
                     required
                     value={form.email}
                     onChange={(event) => updateField('email', event.target.value)}
-                    className="min-h-12 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-4 text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+                  className="premium-input min-h-12 rounded-lg"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -92,7 +92,7 @@ export default function Contact() {
                   rows="6"
                   value={form.message}
                   onChange={(event) => updateField('message', event.target.value)}
-                  className="w-full resize-none rounded-lg border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+                  className="premium-input resize-none rounded-lg py-3"
                   placeholder="Tell us about your goals"
                 />
               </div>
@@ -109,7 +109,7 @@ export default function Contact() {
           </Reveal>
 
           <div className="grid gap-5">
-            <Reveal className="glass-panel rounded-lg p-6">
+            <Reveal className="luxury-surface rounded-lg p-6">
               <h2 className="text-2xl font-black text-[var(--text)]">Studio details</h2>
               <div className="mt-6 grid gap-4 text-sm text-[var(--muted)]">
                 <a href={`tel:${contactMethods.phone}`} className="flex gap-3 transition hover:text-[var(--accent)]">
@@ -142,7 +142,7 @@ export default function Contact() {
               </div>
             </Reveal>
 
-            <Reveal className="glass-panel rounded-lg p-6">
+            <Reveal className="luxury-surface rounded-lg p-6">
               <h2 className="text-2xl font-black text-[var(--text)]">Opening hours</h2>
               <div className="mt-6 grid gap-3">
                 {openingHours.map((item) => (

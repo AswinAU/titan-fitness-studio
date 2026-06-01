@@ -6,7 +6,7 @@ export default function StatCounter({ value, suffix, label }) {
   const count = useCountUp(ref, value);
 
   return (
-    <div ref={ref} className="glass-panel rounded-lg p-6 text-center">
+    <div ref={ref} className="luxury-surface interactive-spotlight rounded-lg p-6 text-center">
       <p className="display-font text-5xl font-bold text-[var(--accent)] sm:text-6xl">
         {count}
         {suffix}

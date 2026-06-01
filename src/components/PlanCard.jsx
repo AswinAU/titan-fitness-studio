@@ -2,17 +2,26 @@ import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import CTAButton from './CTAButton.jsx';
 
+const updatePointer = (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width) * 100;
+  const y = ((event.clientY - rect.top) / rect.height) * 100;
+  event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
+  event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
+};
+
 export default function PlanCard({ plan }) {
   const Icon = plan.icon;
 
   return (
     <motion.article
+      onPointerMove={updatePointer}
       whileHover={{ y: -12, scale: 1.015 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`group relative isolate flex h-full flex-col overflow-hidden rounded-lg p-5 transition duration-500 sm:p-7 ${
+      className={`interactive-spotlight group relative isolate flex h-full flex-col overflow-hidden rounded-lg p-5 transition duration-500 sm:p-7 ${
         plan.recommended
-          ? 'border border-[color-mix(in_srgb,var(--accent)_68%,white)] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent)_14%,var(--surface)),rgba(255,255,255,0.045)_48%,rgba(53,215,197,0.09))] shadow-[0_30px_95px_rgba(231,255,70,0.16)]'
-          : 'border border-[var(--line)] bg-[linear-gradient(145deg,rgba(255,255,255,0.075),rgba(255,255,255,0.035)_58%,rgba(255,86,59,0.045))] shadow-premium backdrop-blur-xl'
+          ? 'border border-[color-mix(in_srgb,var(--accent)_70%,white)] bg-[linear-gradient(145deg,color-mix(in_srgb,var(--accent)_16%,var(--surface)),rgba(255,255,255,0.048)_48%,rgba(62,213,200,0.09))] shadow-[0_30px_95px_rgba(215,180,106,0.18)]'
+          : 'border border-[var(--line)] bg-[linear-gradient(145deg,rgba(255,244,215,0.082),rgba(255,255,255,0.035)_58%,rgba(241,95,60,0.045))] shadow-premium backdrop-blur-xl'
       }`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-60 transition duration-500 group-hover:opacity-100" />

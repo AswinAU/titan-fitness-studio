@@ -58,6 +58,66 @@ export const highlights = [
   },
 ];
 
+export const experienceModes = [
+  {
+    name: 'Strength Lab',
+    label: 'Private strength floor',
+    time: '05:30 AM',
+    coach: 'Maya Brooks',
+    capacity: 72,
+    intensity: 'Controlled power',
+    image: imageUrls.strength,
+    icon: Dumbbell,
+    note: 'Paused tempo work, calibrated plates, and coach-led bar speed checks.',
+  },
+  {
+    name: 'Metcon Suite',
+    label: 'Conditioning circuit',
+    time: '06:15 PM',
+    coach: 'Jordan Kim',
+    capacity: 84,
+    intensity: 'High-output rounds',
+    image: imageUrls.boxing,
+    icon: Bolt,
+    note: 'Sled pushes, boxing rounds, bikes, and finishers tuned to your output zone.',
+  },
+  {
+    name: 'Recovery Ritual',
+    label: 'Mobility and reset',
+    time: '08:00 PM',
+    coach: 'Elena Torres',
+    capacity: 48,
+    intensity: 'Downshift and restore',
+    image: imageUrls.recovery,
+    icon: HeartPulse,
+    note: 'Guided mobility, breath work, and recovery tools that keep intensity sustainable.',
+  },
+];
+
+export const studioMoments = [
+  {
+    title: 'Concierge Check-In',
+    text: 'Fast towel handoff, class confirmation, and coach notes before you step onto the floor.',
+    metric: '02 min',
+    label: 'arrival flow',
+    icon: BadgeCheck,
+  },
+  {
+    title: 'Performance Tracking',
+    text: 'Strength, conditioning, and recovery markers are reviewed monthly with a coach.',
+    metric: '96%',
+    label: 'retention',
+    icon: Activity,
+  },
+  {
+    title: 'Recovery Lounge',
+    text: 'Cooldown rituals, mobility support, and premium amenities are built into the rhythm.',
+    metric: '24/7',
+    label: 'app access',
+    icon: Sparkles,
+  },
+];
+
 export const whyChoose = [
   {
     title: 'Coach-built programming',

@@ -8,7 +8,7 @@ export default {
         display: ['Oswald', 'Impact', 'Arial Narrow', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 34px rgba(231, 255, 70, 0.2)',
+        glow: '0 0 34px rgba(215, 180, 106, 0.22)',
         premium: '0 24px 80px rgba(0, 0, 0, 0.35)',
       },
       backgroundImage: {

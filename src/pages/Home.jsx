@@ -2,12 +2,13 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, BadgeCheck, Star } from 'lucide-react';
 import CTAButton from '../components/CTAButton.jsx';
+import ExperienceSelector from '../components/ExperienceSelector.jsx';
 import Newsletter from '../components/Newsletter.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import StatCounter from '../components/StatCounter.jsx';
 import TestimonialCarousel from '../components/TestimonialCarousel.jsx';
-import { featureBadges, highlights, imageUrls, plans, stats, whyChoose } from '../data/siteData.js';
+import { featureBadges, highlights, imageUrls, plans, stats, studioMoments, whyChoose } from '../data/siteData.js';
 import useCountUp from '../hooks/useCountUp.js';
 
 const heroContainer = {
@@ -27,6 +28,14 @@ const heroItem = {
   },
 };
 
+const updatePointer = (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width) * 100;
+  const y = ((event.clientY - rect.top) / rect.height) * 100;
+  event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
+  event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
+};
+
 function HeroStat({ value, suffix, label, index }) {
   const ref = useRef(null);
   const count = useCountUp(ref, value, 1350 + index * 120);
@@ -35,7 +44,8 @@ function HeroStat({ value, suffix, label, index }) {
     <motion.div
       ref={ref}
       variants={heroItem}
-      className="rounded-lg border border-white/20 bg-black/30 p-4 backdrop-blur-xl transition duration-500 hover:border-[var(--accent)] hover:bg-black/40 sm:p-5"
+      onPointerMove={updatePointer}
+      className="interactive-spotlight rounded-lg border border-white/20 bg-black/30 p-4 backdrop-blur-xl transition duration-500 hover:border-[var(--accent)] hover:bg-black/40 sm:p-5"
     >
       <p className="display-font text-3xl font-bold leading-none text-white sm:text-4xl">
         {count}
@@ -65,9 +75,10 @@ export default function Home() {
             transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
           />
         </motion.div>
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.58)_42%,rgba(0,0,0,0.2)_70%,rgba(0,0,0,0.74)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.62)_42%,rgba(0,0,0,0.22)_70%,rgba(0,0,0,0.78)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.34)_0%,rgba(0,0,0,0.08)_35%,rgba(0,0,0,0.84)_100%)]" />
         <div className="absolute inset-0 bg-steel-grid bg-[length:70px_70px] opacity-[0.14]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(255,240,198,0.12),transparent)]" />
         <motion.div
           aria-hidden="true"
           className="absolute left-0 top-28 h-px w-2/3 bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-40"
@@ -99,7 +110,7 @@ export default function Home() {
                   </span>
                 ))}
               </motion.div>
-              <motion.p variants={heroItem} className="mb-4 text-xs font-black uppercase text-[var(--accent)] sm:text-sm">
+              <motion.p variants={heroItem} className="premium-kicker mb-4">
                 Luxury performance club
               </motion.p>
               <motion.h1
@@ -134,9 +145,10 @@ export default function Home() {
 
             <motion.div
               variants={heroItem}
-              className="hidden rounded-lg border border-white/20 bg-black/30 p-5 text-white shadow-premium backdrop-blur-xl lg:block"
+              onPointerMove={updatePointer}
+              className="luxury-surface interactive-spotlight hidden rounded-lg p-5 text-white lg:block"
             >
-              <div className="overflow-hidden rounded-lg border border-white/20">
+              <div className="media-sheen overflow-hidden rounded-lg border border-white/20">
                 <motion.img
                   src={imageUrls.strength}
                   alt="Titan strength training session"
@@ -176,6 +188,19 @@ export default function Home() {
         </motion.a>
       </section>
 
+      <section className="section-pad bg-[var(--bg-2)]">
+        <div className="container-page">
+          <SectionHeader
+            eyebrow="Signature experiences"
+            title="A club that reacts to your training mood."
+            text="Premium fitness is more than nicer finishes. It is the feeling that every session has been shaped for your goals, your pace, and your recovery."
+          />
+          <div className="mt-12">
+            <ExperienceSelector />
+          </div>
+        </div>
+      </section>
+
       <section id="highlights" className="section-pad bg-[var(--bg)]">
         <div className="container-page">
           <SectionHeader
@@ -187,8 +212,12 @@ export default function Home() {
             {highlights.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delay={index * 0.08} className="glass-panel rounded-lg p-6">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[var(--accent)] text-black">
+                <Reveal
+                  key={item.title}
+                  delay={index * 0.08}
+                  className="luxury-surface interactive-spotlight group rounded-lg p-6"
+                >
+                  <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-[var(--accent)] text-black transition duration-500 group-hover:scale-105">
                     <Icon size={28} />
                   </div>
                   <h3 className="mt-7 text-2xl font-black text-[var(--text)]">{item.title}</h3>
@@ -202,8 +231,10 @@ export default function Home() {
 
       <section className="section-pad bg-[var(--bg-2)]">
         <div className="container-page grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <Reveal className="relative overflow-hidden rounded-lg">
-            <img src={imageUrls.trainingFloor} alt="Titan training floor" className="aspect-[4/5] h-full w-full object-cover lg:aspect-[5/6]" />
+          <Reveal className="group relative overflow-hidden rounded-lg">
+            <div className="media-sheen">
+              <img src={imageUrls.trainingFloor} alt="Titan training floor" className="aspect-[4/5] h-full w-full object-cover lg:aspect-[5/6]" />
+            </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
             <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-white/20 bg-black/40 p-5 text-white backdrop-blur-md">
               <div className="flex items-center gap-3">
@@ -223,7 +254,11 @@ export default function Home() {
               {whyChoose.map((item, index) => {
                 const Icon = item.icon;
                 return (
-                  <Reveal key={item.title} delay={index * 0.07} className="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <Reveal
+                    key={item.title}
+                    delay={index * 0.07}
+                    className="luxury-surface interactive-spotlight rounded-lg p-5"
+                  >
                     <Icon className="text-[var(--accent)]" size={28} />
                     <h3 className="mt-5 text-xl font-black text-[var(--text)]">{item.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-[var(--muted)]">{item.text}</p>
@@ -231,6 +266,41 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-[var(--bg-2)]">
+        <div className="container-page">
+          <SectionHeader
+            align="center"
+            eyebrow="Premium rituals"
+            title="Every detail has a job."
+            text="The experience is designed around momentum: arrive smoothly, train with clarity, recover with intent, and leave already booked for the next win."
+          />
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            {studioMoments.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <Reveal
+                  key={item.title}
+                  delay={index * 0.08}
+                  className="luxury-surface interactive-spotlight rounded-lg p-6 sm:p-7"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-strong)] text-[var(--accent)]">
+                      <Icon size={24} />
+                    </div>
+                    <div className="text-right">
+                      <p className="display-font text-4xl font-bold text-[var(--text)]">{item.metric}</p>
+                      <p className="mt-1 text-xs font-black uppercase text-[var(--muted)]">{item.label}</p>
+                    </div>
+                  </div>
+                  <h3 className="mt-7 text-2xl font-black text-[var(--text)]">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{item.text}</p>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -260,7 +330,7 @@ export default function Home() {
 
       <section className="section-pad bg-[var(--bg)]">
         <div className="container-page">
-          <Reveal className="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
+          <Reveal className="luxury-surface rounded-lg">
             <div className="grid lg:grid-cols-[1fr_0.9fr]">
               <div className="p-6 sm:p-8 lg:p-10">
                 <div className="flex items-center gap-3">

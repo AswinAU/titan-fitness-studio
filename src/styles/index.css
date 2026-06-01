@@ -6,30 +6,34 @@
 
 :root {
   color-scheme: dark;
-  --bg: #070707;
-  --bg-2: #0d0d0d;
-  --surface: rgba(255, 255, 255, 0.075);
-  --surface-strong: rgba(255, 255, 255, 0.12);
-  --line: rgba(255, 255, 255, 0.16);
-  --text: #f7f7f1;
-  --muted: #bebeb5;
-  --accent: #e7ff46;
-  --accent-2: #ff563b;
-  --accent-3: #35d7c5;
+  --bg: #050505;
+  --bg-2: #0b0a09;
+  --surface: rgba(255, 255, 255, 0.072);
+  --surface-strong: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 244, 215, 0.15);
+  --text: #f8f2e8;
+  --muted: #b9b2a6;
+  --accent: #d7b46a;
+  --accent-2: #f15f3c;
+  --accent-3: #3ed5c8;
+  --champagne: #fff0c6;
+  --ink: #070604;
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f8f8f3;
-  --bg-2: #ededdf;
-  --surface: rgba(8, 8, 8, 0.07);
-  --surface-strong: rgba(8, 8, 8, 0.1);
-  --line: rgba(8, 8, 8, 0.14);
-  --text: #11110f;
-  --muted: #55554f;
-  --accent: #97b600;
-  --accent-2: #dd3c25;
-  --accent-3: #008c80;
+  --bg: #f8f5ef;
+  --bg-2: #eee8dd;
+  --surface: rgba(18, 13, 8, 0.07);
+  --surface-strong: rgba(18, 13, 8, 0.11);
+  --line: rgba(34, 25, 11, 0.16);
+  --text: #14110d;
+  --muted: #635b50;
+  --accent: #8e661f;
+  --accent-2: #c84d31;
+  --accent-3: #007f78;
+  --champagne: #fff3d7;
+  --ink: #070604;
 }
 
 * {
@@ -48,12 +52,13 @@ body {
   max-width: 100%;
   overflow-x: hidden;
   background:
-    linear-gradient(120deg, rgba(231, 255, 70, 0.035), transparent 24rem),
-    linear-gradient(240deg, rgba(255, 86, 59, 0.03), transparent 22rem),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 26rem),
+    linear-gradient(120deg, rgba(215, 180, 106, 0.07), transparent 32rem),
+    linear-gradient(240deg, rgba(62, 213, 200, 0.045), transparent 28rem),
+    linear-gradient(180deg, rgba(255, 244, 215, 0.035), transparent 28rem),
     var(--bg);
   color: var(--text);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
 }
 
 body::selection {
@@ -88,8 +93,8 @@ textarea {
 @layer components {
   .site-shell {
     background:
-      linear-gradient(90deg, rgba(231, 255, 70, 0.035), transparent 34%, rgba(255, 86, 59, 0.035)),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 30rem),
+      linear-gradient(90deg, rgba(215, 180, 106, 0.045), transparent 36%, rgba(62, 213, 200, 0.04)),
+      linear-gradient(180deg, rgba(255, 244, 215, 0.025), transparent 30rem),
       var(--bg);
   }
 
@@ -99,11 +104,92 @@ textarea {
 
   .glass-panel {
     background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+      linear-gradient(145deg, rgba(255, 244, 215, 0.095), rgba(255, 255, 255, 0.032) 48%, rgba(62, 213, 200, 0.035)),
       var(--surface);
     border: 1px solid var(--line);
     backdrop-filter: blur(18px);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.28);
+  }
+
+  .luxury-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(255, 244, 215, 0.12), rgba(255, 255, 255, 0.035) 44%, rgba(62, 213, 200, 0.045)),
+      var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(18px);
+  }
+
+  .luxury-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    pointer-events: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 240, 198, 0.72), transparent);
+    opacity: 0.72;
+  }
+
+  .interactive-spotlight {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    position: relative;
+  }
+
+  .interactive-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle at var(--pointer-x) var(--pointer-y),
+        rgba(255, 240, 198, 0.16),
+        rgba(62, 213, 200, 0.06) 18rem,
+        transparent 30rem
+      );
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  .interactive-spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .interactive-spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .media-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 18%, rgba(255, 240, 198, 0.2) 42%, transparent 62%);
+    opacity: 0;
+    transform: translateX(-70%);
+    transition: opacity 500ms ease, transform 900ms ease;
+  }
+
+  .group:hover .media-sheen::after,
+  .media-sheen:hover::after {
+    opacity: 1;
+    transform: translateX(70%);
+  }
+
+  .premium-kicker {
+    @apply text-xs font-black uppercase sm:text-sm;
+    color: var(--accent);
   }
 
   .premium-button {
@@ -125,13 +211,13 @@ textarea {
   }
 
   .premium-button-primary {
-    background: linear-gradient(135deg, #f5ff9c 0%, var(--accent) 48%, #b8fff4 140%);
-    color: #0c0c0b;
-    box-shadow: 0 0 34px rgba(231, 255, 70, 0.22), 0 18px 48px rgba(0, 0, 0, 0.28);
+    background: linear-gradient(135deg, #fff2c7 0%, var(--accent) 48%, #f15f3c 145%);
+    color: var(--ink);
+    box-shadow: 0 0 34px rgba(215, 180, 106, 0.24), 0 18px 48px rgba(0, 0, 0, 0.28);
   }
 
   .premium-button-primary:hover {
-    box-shadow: 0 18px 54px rgba(231, 255, 70, 0.28), 0 18px 48px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 18px 54px rgba(215, 180, 106, 0.28), 0 18px 48px rgba(0, 0, 0, 0.3);
   }
 
   .premium-button-secondary {
@@ -145,7 +231,25 @@ textarea {
 
   .premium-button-secondary:hover {
     border-color: var(--accent);
-    box-shadow: 0 16px 42px rgba(231, 255, 70, 0.12);
+    box-shadow: 0 16px 42px rgba(215, 180, 106, 0.16);
+  }
+
+  .premium-input {
+    @apply w-full border px-4 text-sm outline-none transition;
+    border-color: var(--line);
+    background:
+      linear-gradient(135deg, rgba(255, 244, 215, 0.045), rgba(255, 255, 255, 0.025)),
+      var(--bg);
+    color: var(--text);
+  }
+
+  .premium-input::placeholder {
+    color: var(--muted);
+  }
+
+  .premium-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
   }
 
   .section-pad {

@@ -13,7 +13,7 @@ export default function About() {
         </div>
         <div className="container-page relative z-10 flex min-h-[560px] items-end py-16">
           <Reveal className="max-w-4xl">
-            <p className="mb-4 text-sm font-black uppercase text-[var(--accent)]">Our story</p>
+            <p className="premium-kicker mb-4">Our story</p>
             <h1 className="text-4xl font-bold uppercase leading-none text-white sm:text-7xl">Built for disciplined energy.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               Titan Fitness Studio started as a coach-led strength room and grew into a performance community where
@@ -41,7 +41,7 @@ export default function About() {
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {promisePoints.map((point) => (
-                <div key={point} className="flex items-center gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4">
+                <div key={point} className="flex items-center gap-3 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-4 transition duration-300 hover:border-[var(--accent)] hover:bg-[var(--surface-strong)]">
                   <CheckCircle2 className="shrink-0 text-[var(--accent)]" size={20} />
                   <span className="text-sm font-bold text-[var(--text)]">{point}</span>
                 </div>
@@ -63,7 +63,7 @@ export default function About() {
             {values.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delay={index * 0.1} className="glass-panel rounded-lg p-6 sm:p-8">
+                <Reveal key={item.title} delay={index * 0.1} className="luxury-surface interactive-spotlight rounded-lg p-6 sm:p-8">
                   <Icon className="text-[var(--accent)]" size={32} />
                   <h3 className="mt-6 text-3xl font-black text-[var(--text)]">{item.title}</h3>
                   <p className="mt-4 leading-8 text-[var(--muted)]">{item.text}</p>
@@ -83,13 +83,19 @@ export default function About() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {galleryImages.map((image, index) => (
-              <Reveal key={image.alt} delay={index * 0.08} className={index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}>
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="h-80 w-full rounded-lg border border-[var(--line)] object-cover"
-                  loading="lazy"
-                />
+              <Reveal
+                key={image.alt}
+                delay={index * 0.08}
+                className={`group overflow-hidden rounded-lg border border-[var(--line)] ${index === 0 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
+              >
+                <div className="media-sheen">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="h-80 w-full object-cover transition duration-700 group-hover:scale-[1.015]"
+                    loading="lazy"
+                  />
+                </div>
               </Reveal>
             ))}
           </div>
@@ -98,8 +104,10 @@ export default function About() {
 
       <section className="section-pad bg-[var(--bg-2)]">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-          <Reveal>
-            <img src={imageUrls.lifestyle} alt="Fitness lifestyle at Titan" className="aspect-[4/3] w-full rounded-lg object-cover" />
+          <Reveal className="group overflow-hidden rounded-lg">
+            <div className="media-sheen">
+              <img src={imageUrls.lifestyle} alt="Fitness lifestyle at Titan" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
+            </div>
           </Reveal>
           <div>
             <SectionHeader

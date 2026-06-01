@@ -7,22 +7,31 @@ const socials = [
   { label: 'YouTube', href: 'https://youtube.com', icon: Youtube },
 ];
 
+const updatePointer = (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width) * 100;
+  const y = ((event.clientY - rect.top) / rect.height) * 100;
+  event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
+  event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
+};
+
 export default function TrainerCard({ trainer }) {
   return (
     <motion.article
+      onPointerMove={updatePointer}
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-      className="group overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]"
+      className="luxury-surface interactive-spotlight group rounded-lg"
     >
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="media-sheen relative aspect-[4/5] overflow-hidden">
         <img
           src={trainer.image}
           alt={trainer.name}
           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/12 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4 flex gap-2">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/84 via-black/14 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4 flex translate-y-2 gap-2 opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
           {socials.map((social) => {
             const Icon = social.icon;
             return (

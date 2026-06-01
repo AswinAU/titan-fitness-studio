@@ -10,7 +10,7 @@ import ThemeToggle from './ThemeToggle.jsx';
 const getLinkClass = ({ isActive }) =>
   `rounded-full px-4 py-2 text-sm font-bold transition duration-300 ${
     isActive
-      ? 'bg-[var(--accent)] text-black'
+      ? 'bg-[var(--accent)] text-[var(--ink)] shadow-[0_10px_28px_rgba(215,180,106,0.22)]'
       : 'text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]'
   }`;
 
@@ -56,7 +56,7 @@ export default function Navbar() {
       <nav className="container-page flex min-h-20 items-center justify-between gap-4 py-3">
         <Logo />
 
-        <div className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] p-1 lg:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_58%,transparent)] p-1 shadow-[inset_0_1px_0_rgba(255,240,198,0.08)] lg:flex">
           {navItems.map((item) => (
             <NavLink key={item.href} to={item.href} className={getLinkClass}>
               {item.label}
